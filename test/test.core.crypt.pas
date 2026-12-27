@@ -1,4 +1,4 @@
-/// regression tests for mormot.crypto units
+﻿/// regression tests for mormot.crypto units
 // - this unit is a part of the Open Source Synopse mORMot framework 2,
 // licensed under a MPL/GPL/LGPL three license - see LICENSE.md
 unit test.core.crypt;
@@ -3469,6 +3469,9 @@ const
         IV_Len, aLen, cLen, tag, avx), 'FullEncryptAndAuthenticate #%', [tn]);
       CheckUtf8(CompareMem(@tag, ptag, tlen), 'Tag #%', [tn]);
       CheckUtf8(CompareMem(@ct, ctp, cLen), 'Encoded #%', [tn]);
+      tag[0] := tag[0] xor 1;
+      CheckUtf8(not ctxt.FullDecryptAndVerify(key, kbits, pIV, pAAD, ctp, @pt,
+        @tag, IV_Len, aLen, cLen, tlen, avx), 'Invalid tag #%', [tn]);
       {$ifndef ASMX64AVX0}
       break;
       {$endif ASMX64AVX0}
